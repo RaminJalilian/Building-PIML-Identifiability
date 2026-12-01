@@ -1,0 +1,47 @@
+{
+  "mass_params": {
+    "C_m": 260000000.0,
+    "R_zm": 3.6122760760441924e-05,
+    "H_zm": 27683.376877857605,
+    "f_sol": 0.5555555555555556,
+    "f_int": 0.2777777777777778,
+    "tau_m_h": 2.608866054920806,
+    "inputs": {
+      "A_f": 3000.0,
+      "kappa_medium": 165000.0,
+      "A_tot_ratio": 4.5,
+      "A_m_ratio": 2.5,
+      "h_is": 3.45,
+      "h_ms": 9.1
+    }
+  },
+  "check1_max_abs_diff": {
+    "T_z": 3.552713678800501e-15,
+    "T_w": 3.552713678800501e-15,
+    "Q_cw_W": 2.9103830456733704e-11
+  },
+  "check2": {
+    "min_kW": 13.212283245884748,
+    "max_kW": 133.1237000345972,
+    "mean_kW": 64.77073921296198
+  },
+  "check3": {
+    "E_gains_GJ": 504.49329028174657,
+    "E_cooling_GJ": 503.30151701792363,
+    "dU_GJ": 1.1917356528167422,
+    "residual_GJ": 3.7611006194829944e-05,
+    "residual_rel_to_cooling": 7.472857705193552e-08
+  },
+  "check4": {
+    "mean_kW_with": 64.77073921296198,
+    "mean_kW_without": 64.76746930208822,
+    "mean_daily_peak_kW_with": 114.76781193646823,
+    "mean_daily_peak_kW_without": 119.82880739687556,
+    "mean_peak_hour_with": 14.622222222222222,
+    "mean_peak_hour_without": 13.355555555555556,
+    "rms_difference_kW": 8.333067990075854,
+    "max_abs_difference_kW": 18.540730000997033,
+    "cv_rmse_between_pct": 12.866131840366938
+  },
+  "all_checks_pass": true
+}

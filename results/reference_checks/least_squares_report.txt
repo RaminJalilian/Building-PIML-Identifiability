@@ -1,0 +1,46 @@
+True values: theta_T = 3164.84 W/K, theta_I = 54.03 m2, G_s = 307.69 W/K, G_inf = 2857.14 W/K, phi = 0.8615
+All fits: true Q_int, noise-free targets, training split; CV-RMSE in % of the mean target.
+Targets: dynamic = clean load of the dynamic building; matched_model = load of the quasi-static operator at the true resistances.
+
+1. Unbounded linear least squares in (theta_T, theta_I)
+
+  target = dynamic  (1728 of 1728 training hours used; 0 hours with zero target left out)
+    theta_T =   5535.79 W/K   error  +74.92 %
+    theta_I =     -9.93 m2    error -118.38 %
+    fit: residual RMS 9.481e+00 kW; CV-RMSE train 14.231 %, test 18.203 %; training hours where the fitted operator clips: 6
+    conditioning (column-normalized):
+      [T_oa-T_sp, I_sol]           -> (theta_T, theta_I): cond   3.10, corr of estimates -0.811
+      [T_sa-T_sp, T_oa-T_sp, k*I]  -> (G_s, G_inf, phi): singular values 1.67, 0.473, 1.18e-16 (rank 2: phi is not identifiable)
+    implied resistances: no physical member (G_s <= 0 for every phi in (0, 1))
+
+  target = matched_model  (1728 of 1728 training hours used; 0 hours with zero target left out)
+    theta_T =   3164.84 W/K   error   +0.00 %
+    theta_I =     54.03 m2    error   -0.00 %
+    fit: residual RMS 1.860e-14 kW; CV-RMSE train 0.000 %, test 0.000 %; training hours where the fitted operator clips: 0
+    conditioning (column-normalized):
+      [T_oa-T_sp, I_sol]           -> (theta_T, theta_I): cond   3.10, corr of estimates -0.811
+      [T_sa-T_sp, T_oa-T_sp, k*I]  -> (G_s, G_inf, phi): singular values 1.67, 0.473, 1.18e-16 (rank 2: phi is not identifiable)
+    implied resistances: R_s/R* in [0.569, 1.138], R_inf/R* in [0.987, 1.089]; inside 0.1-5x: R_s/R* in [0.613, 1.124], R_inf/R* in [0.988, 1.073]
+
+2. Bounded nonlinear least squares in the resistances (0.1-5x truth), clipped operator
+  starts: every combination of [0.2, 0.7, 2.55, 4.5] x truth (64 starts)
+  'near-best' = starts whose final cost is within 1e-8 relative (plus 1e-14) of the best
+  termination status (scipy least_squares): 1 gradient tolerance, 2 cost tolerance, 3 step tolerance, 4 cost and step tolerance; 0 or less would mean not converged
+
+  target = dynamic
+    best solution found from 64 starts: cost 4.961e-02 (data term 4.961e-02); CV-RMSE train 22.274 %, test 22.415 %
+          R_s/R* 5.000  R_inf/R* 0.892  R_zw/R* 5.000  R_wo/R* 5.000  phi 0.862  params at a bound: 2
+          theta_T error +3.15 %, theta_I error -45.56 %; Jacobian s_min/s_max 5.19e-11
+    near-best starts: 64 of 64; across them R_s/R* [5.000, 5.000], R_inf/R* [0.892, 0.892], phi [0.862, 0.862], max |theta error| 4.56e+01 %
+    termination status counts (scipy least_squares): {2: 37, 3: 24, 4: 2, 1: 1}
+
+  target = matched_model
+    best solution found from 64 starts: cost 0.000e+00 (data term 0.000e+00); CV-RMSE train 0.000 %, test 0.000 %
+          R_s/R* 1.113  R_inf/R* 0.989  R_zw/R* 0.181  R_wo/R* 1.263  phi 0.977  params at a bound: 0
+          theta_T error +0.00 %, theta_I error -0.00 %; Jacobian s_min/s_max 1.66e-11
+    near-best starts: 64 of 64; across them R_s/R* [0.631, 1.124], R_inf/R* [0.988, 1.067], phi [0.194, 0.988], max |theta error| 1.35e-12 %
+    termination status counts (scipy least_squares): {1: 64}
+
+MATCHED MODEL
+  1. Noise-free fit: linear residual RMS 1.9e-11 W, theta errors +1.1e-13 % and -4.4e-14 %; bounded fit cost 0.0e+00 -> PASS
+  2. Equivalence family: 64 of 64 starts reach zero residual, at R_s/R* from 0.631 to 1.124, R_inf/R* from 0.988 to 1.067 and phi from 0.194 to 0.988 (identifiability.py gives the bounded family range).

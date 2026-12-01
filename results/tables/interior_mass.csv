@@ -1,0 +1,9 @@
+Model,Building (measured data),θ_T deviation,θ_I deviation,R_s error,R_inf error,Train CV-RMSE,Test CV-RMSE
+"V4, learned forcing (seeds 0-4)",main building,-57.4 ± 0.3,-34.4 ± 0.1,151.2 ± 1.1,133.0 ± 1.7,5.44 ± 0.05,6.32 ± 0.34
+"V4, learned forcing (seeds 0-4)",building with interior mass,-54.2 ± 0.7,-34.4 ± 0.4,150.6 ± 5.2,115.4 ± 3.8,6.34 ± 0.11,6.62 ± 0.33
+"V4F, known forcing (seed 0)",main building,+10.3,-42.6,275.1,16.2,23.96,24.75
+"V4F, known forcing (seed 0)",building with interior mass,+8.7,-44.6,347.9,15.3,33.33,35.61
+"one solver (true Q_int, 64 starts)",main building,+13.7,-45.6,400.0,19.2,23.49,24.45
+"one solver (true Q_int, 64 starts)",building with interior mass,+10.1,-45.6,400.0,16.5,33.15,35.48
+"dynamic baseline (gains known, three resistances fitted, heat capacities at true values; best solution found from 16 starts)",main building,+3.4,+14.4,25.5,0.0,4.37,4.62
+"dynamic baseline (gains known, three resistances fitted, heat capacities at true values; best solution found from 16 starts)",building with interior mass,-58.8,+77.8,57.9,400.0,8.45,10.44

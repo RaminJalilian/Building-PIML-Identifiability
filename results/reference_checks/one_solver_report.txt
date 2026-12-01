@@ -1,0 +1,26 @@
+V3 against V4F with one solver (main building, sensing_S1.csv): data term only, bounds 0.1-5x, 64 dispersed starts, tolerance 1e-12, at most 2000 evaluations; only the internal gains differ.
+
+== clean data / true Q_int (as V4F)
+  best solution found from 64 starts: cost 4.961473e-02; 64 starts within 1e-6 of it; status codes [1]
+  R_zw 5.000x  R_wo 5.000x  R_inf 0.892x  R_s 5.000x  (errors R_s 400.0 %, R_inf 10.8 %); theta_T +3.1 %, theta_I -45.6 %; resistances at a bound: 2
+  CV-RMSE: train 22.27 %, test 22.41 %, test against the clean load 22.41 %
+  spread over the starts that reach the best cost: R_s_x 5.000 to 5.000, R_inf_x 0.892 to 0.892, dev_theta_T 3.147 to 3.147, dev_theta_I -45.558 to -45.558
+
+== clean data / V3 sinusoid
+  best solution found from 64 starts: cost 9.031874e-02; 64 starts within 1e-6 of it; status codes [1, 2, 3]
+  R_zw 5.000x  R_wo 5.000x  R_inf 0.577x  R_s 5.000x  (errors R_s 400.0 %, R_inf 42.3 %); theta_T +58.3 %, theta_I -45.6 %; resistances at a bound: 2
+  CV-RMSE: train 30.05 %, test 31.19 %, test against the clean load 31.19 %
+  spread over the starts that reach the best cost: R_s_x 5.000 to 5.000, R_inf_x 0.577 to 0.577, dev_theta_T 58.347 to 58.347, dev_theta_I -45.558 to -45.558
+
+== measured data / true Q_int (as V4F)
+  best solution found from 64 starts: cost 5.519765e-02; 64 starts within 1e-6 of it; status codes [1]
+  R_zw 5.000x  R_wo 5.000x  R_inf 0.808x  R_s 5.000x  (errors R_s 400.0 %, R_inf 19.2 %); theta_T +13.7 %, theta_I -45.6 %; resistances at a bound: 2
+  CV-RMSE: train 23.49 %, test 24.45 %, test against the clean load 23.05 %
+  spread over the starts that reach the best cost: R_s_x 5.000 to 5.000, R_inf_x 0.808 to 0.808, dev_theta_T 13.669 to 13.669, dev_theta_I -45.558 to -45.558
+
+== measured data / V3 sinusoid
+  best solution found from 64 starts: cost 9.494594e-02; 64 starts within 1e-6 of it; status codes [1, 2]
+  R_zw 5.000x  R_wo 5.000x  R_inf 0.540x  R_s 5.000x  (errors R_s 400.0 %, R_inf 46.0 %); theta_T +69.0 %, theta_I -45.6 %; resistances at a bound: 2
+  CV-RMSE: train 30.81 %, test 32.16 %, test against the clean load 30.75 %
+  spread over the starts that reach the best cost: R_s_x 5.000 to 5.000, R_inf_x 0.540 to 0.540, dev_theta_T 69.014 to 69.014, dev_theta_I -45.558 to -45.558
+

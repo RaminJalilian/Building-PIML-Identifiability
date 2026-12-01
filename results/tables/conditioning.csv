@@ -1,0 +1,3 @@
+"Target (true Q_int, training split)",hours used,"cond [T_oa−T_sp, I_sol] → (θ_T, θ_I)",corr of θ estimates,"singular values (G_s, G_inf, φ)",θ_T dev (unbounded LS),θ_I dev (unbounded LS)
+noise-free load of the dynamic building,1728,3.10,-0.811,"1.67, 0.473, 1.18e-16",+74.92,-118.38
+quasi-static operator output (matched model),1728,3.10,-0.811,"1.67, 0.473, 1.18e-16",+0.00,-0.00

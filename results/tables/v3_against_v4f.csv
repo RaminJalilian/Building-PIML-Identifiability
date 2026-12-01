@@ -1,0 +1,7 @@
+Model,Data,Fit,θ_T deviation,θ_I deviation,R_s/R*,R_inf/R*,Train CV-RMSE,Test CV-RMSE
+"one solver, data term only, true Q_int (as V4F)",clean,best solution found from 64 starts (64 at the best),+3.1,-45.6,5.000,0.892,22.27,22.41
+"one solver, data term only, V3 sinusoid",clean,best solution found from 64 starts (64 at the best),+58.3,-45.6,5.000,0.577,30.05,31.19
+"one solver, data term only, true Q_int (as V4F)",measured,best solution found from 64 starts (64 at the best),+13.7,-45.6,5.000,0.808,23.49,24.45
+"one solver, data term only, V3 sinusoid",measured,best solution found from 64 starts (64 at the best),+69.0,-45.6,5.000,0.540,30.81,32.16
+"trained V3: Hard arch. (main grid, own loss and prior)",measured,"600 epochs, seeds 0-4",+58.7 ± 0.0,-36.2 ± 0.0,2.581 ± 0.000,0.583 ± 0.000,32.08 ± 0.00,33.11 ± 0.00
+"trained V4F: Known Q_int (main grid, own loss and prior)",measured,"600 epochs, seeds 0-4",+10.3 ± 0.0,-42.6 ± 0.0,3.751 ± 0.000,0.838 ± 0.000,23.96 ± 0.00,24.75 ± 0.00

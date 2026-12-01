@@ -1,0 +1,5 @@
+Variant,θ_T deviation,θ_I deviation,R_s error,R_inf error
+V3: Hard arch.,+58.7 ± 0.0,-36.2 ± 0.0,158.1 ± 0.0,41.7 ± 0.0
+V4: Neural forcing,-57.4 ± 0.3,-34.4 ± 0.1,151.2 ± 1.1,133.0 ± 1.7
+V4F: Known Q_int,+10.3 ± 0.0,-42.6 ± 0.0,275.1 ± 0.0,16.2 ± 0.0
+V5: Wrong constraints,+453.7 ± 0.1,-39.2 ± 0.0,219.2 ± 0.2,83.6 ± 0.0

@@ -1,0 +1,28 @@
+Retrofit test: dR = 2.8e-03 K/W in series with R_wo; test period (432 h).
+True effect (dynamic generator): mean_before_kW 57.72, mean_kW -3.72, rel_mean_pct -6.445, peak_before_kW 121.8, peak_kW -4.34, rel_peak_pct -3.563, baseline_reproduction_max_abs_W 2.91e-11
+
+Hot-week series: 2023-09-11 00:00 to 2023-09-14 23:00 (96 h; the week from 2023-09-11 has a mean T_oa of 26.75 C), V4 seed 0; V4 load recomputed in float64 vs its stored prediction: max |diff| 0.01 W
+
+Mean over seeds (kW and %; err = relative error of the predicted change against the true change;
+fam_err_min/max = range of that error over the run's equivalence family)
+                                            n  test_cv  test_cv_meter  dev_theta_T  dev_theta_I  pred_mean_kW  err_mean_pct  pred_peak_kW  err_peak_pct  fam_err_min_pct  fam_err_max_pct
+model        variant              config                                                                                                                                                 
+quasi-static V2_soft_physics      main      5     7.74           7.74         0.00        -0.00         -3.80          2.17        -11.37        162.04              NaN              NaN
+             V3_hard_arch         main      5    33.11          33.11        58.70       -36.23         -0.61        -83.71         -2.02        -53.36           -89.43           -74.88
+             V4_neural_forcing    main      5     6.32           6.32       -57.38       -34.37         -0.68        -81.75         -2.11        -51.45           -86.82           -69.96
+             V4F_fixed_Qint       main      5    24.75          24.75        10.29       -42.64         -0.25        -93.25         -0.84        -80.62           -94.69           -91.58
+             V5_wrong_constraints main      5    86.01          86.01       453.66       -39.17         -0.40        -89.14         -1.21        -72.03           -92.18           -83.41
+dynamic 2R2C dynamic_baseline     clean     1     0.01           6.41        -0.01         0.01         -3.72          0.02         -4.35          0.29              NaN              NaN
+                                  measured  1     4.62           4.62         3.36        14.42         -5.58         49.90         -6.45         48.60              NaN              NaN
+
+SD over seeds
+                                            test_cv  test_cv_meter  dev_theta_T  dev_theta_I  pred_mean_kW  err_mean_pct  pred_peak_kW  err_peak_pct  fam_err_min_pct  fam_err_max_pct
+model        variant              config                                                                                                                                              
+quasi-static V2_soft_physics      main         0.09           0.09         0.00         0.00          0.00          0.00          0.24          5.41              NaN              NaN
+             V3_hard_arch         main         0.00           0.00         0.00         0.00          0.00          0.00          0.00          0.00             0.00             0.00
+             V4_neural_forcing    main         0.34           0.34         0.27         0.08          0.01          0.15          0.10          2.31             0.13             0.26
+             V4F_fixed_Qint       main         0.00           0.00         0.00         0.00          0.00          0.00          0.00          0.00             0.00             0.00
+             V5_wrong_constraints main         0.42           0.42         0.14         0.01          0.00          0.07          0.00          0.04             0.03             0.15
+dynamic 2R2C dynamic_baseline     clean         NaN            NaN          NaN          NaN           NaN           NaN           NaN           NaN              NaN              NaN
+                                  measured      NaN            NaN          NaN          NaN           NaN           NaN           NaN           NaN              NaN              NaN
+

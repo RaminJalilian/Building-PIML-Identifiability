@@ -1,5 +1,5 @@
 """
-Synthetic measurement dataset for the ACDM constraint-ablation benchmark.
+Synthetic measurement dataset for the benchmark.
 
 Builds a controlled 'measured' dataset from the noise-free forward simulation
 by adding:
@@ -14,7 +14,6 @@ by adding:
 Outputs (written to data/):
   - synthetic_dataset.csv      full record with truth + noisy signals + masks
   - sensing_S1.csv / S2 / S3  experiment-ready views (NaN where unobserved)
-  - diagnostic.png             multi-panel summary plot
 
 Train / test split:
   - Training : first 80% of timesteps
@@ -27,15 +26,12 @@ import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 
 from weather import synthetic_weather
 from model import BuildingParams, simulate
 
-# Repo root, so outputs land in the AUTHORITATIVE data/ and figures/ regardless of CWD
-# (experiment.py reads this same data/). Resolves the historical src/data vs data hazard.
+# Repository root, so the data land in data/ whatever the working directory
+# (experiment.py reads the same folder).
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -128,56 +124,15 @@ def make_sensing_configs(
 
 
 # ============================================================================
-# Diagnostic plot
-# ============================================================================
-def make_diagnostic_plot(df: pd.DataFrame, fname: str) -> None:
-    ts  = pd.DatetimeIndex(df["timestamp"])
-    fig, axes = plt.subplots(4, 1, figsize=(12, 10), sharex=True)
-
-    ax = axes[0]
-    ax.plot(ts, df["T_oa_C"], color="firebrick", lw=0.9, label="T_oa")
-    ax.set_ylabel("T_oa [°C]"); ax.legend(fontsize=8); ax.grid(alpha=0.2)
-    ax.set_title("Synthetic benchmark dataset — overview", fontsize=11)
-
-    ax = axes[1]
-    ax.plot(ts, df["T_z"],       color="black",     lw=1.0, label="T_z truth")
-    ax.plot(ts, df["T_w"],       color="gray",      lw=0.8, label="T_w truth")
-    ax.plot(ts, df["T_z_meas_C"], color="steelblue", lw=0, marker=".", ms=1.5,
-            alpha=0.5, label="T_z measured")
-    ax.axhline(BuildingParams().T_z_sp, color="green", ls="--", lw=0.8,
-               label=f"setpoint {BuildingParams().T_z_sp:.1f}°C")
-    ax.set_ylabel("Temperature [°C]"); ax.legend(fontsize=7, ncol=2)
-
-    ax = axes[2]
-    ax.plot(ts, df["Q_int_W"]  / 1e3, color="purple",  lw=0.9, label="Q_int truth")
-    ax.set_ylabel("Q_int [kW]"); ax.legend(fontsize=8); ax.grid(alpha=0.2)
-
-    ax = axes[3]
-    ax.plot(ts, df["Q_cw_W"]      / 1e3, color="black",  lw=0.9, alpha=0.5, label="Q_cw truth")
-    ax.plot(ts, df["Q_cw_meas_W"] / 1e3, color="tomato", lw=0, marker=".", ms=1.5,
-            label="Q_cw measured (biased+noisy)")
-    ax.set_ylabel("Q_cw [kW]"); ax.legend(fontsize=8); ax.grid(alpha=0.2)
-    ax.set_xlabel("Time")
-
-    plt.xticks(rotation=20)
-    plt.tight_layout()
-    plt.savefig(fname, dpi=130)
-    plt.close(fig)
-    print(f"  wrote {fname}")
-
-
-# ============================================================================
 # Main
 # ============================================================================
 if __name__ == "__main__":
     DATA_DIR = ROOT / "data"
-    FIG_DIR  = ROOT / "figures"
     os.makedirs(DATA_DIR, exist_ok=True)
-    os.makedirs(FIG_DIR,  exist_ok=True)
 
     # ── Generate forward simulation ───────────────────────────────────────────
     # Start in July so T_oa stays above T_sp = 23°C (cooling-dominated).
-    # The quasi-static approximation breaks when T_oa < T_sp — winter data
+    # The quasi-static approximation breaks when T_oa < T_sp: winter data
     # produces negative Q_ext terms that bias parameter recovery.
     wx = synthetic_weather(start="2023-07-01 00:00", hours=24 * 90, seed=0)
     p  = BuildingParams()
@@ -218,9 +173,6 @@ if __name__ == "__main__":
         d.to_csv(path, index=False)
         n_obs_Tz = d["T_z_obs"].notna().sum()
         print(f"  wrote {path}  (T_z observed: {n_obs_Tz}/{len(d)} = {n_obs_Tz/len(d)*100:.1f}%)")
-
-    # ── Diagnostic plot ───────────────────────────────────────────────────────
-    make_diagnostic_plot(df, str(FIG_DIR / "diagnostic.png"))
 
     # ── Ground-truth parameter summary ───────────────────────────────────────
     print("\nGround-truth BuildingParams:")

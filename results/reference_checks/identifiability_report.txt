@@ -1,0 +1,35 @@
+1. True values
+   G_s = 307.69 W/K, G_inf = 2857.14 W/K, phi = R_wo/R_s = 0.8615
+   theta_T = G_s + G_inf = 3164.84 W/K
+   theta_I = alpha_sa*G_s + (1-alpha_win)*A_eff*phi = 30.77 + 23.26 = 54.03 m2
+   known window term alpha_win*A_eff = 33.00 m2 (enters the zone directly; not estimated)
+
+2. Theta form against independent calculations (all hours, true resistances)
+   theta form vs node-balance solve, max |diff| = 5.82e-11 W
+   theta form vs variants.quasi_static_Q_cw (float32), max |diff| / mean load = 5.06e-07
+
+3. Assumptions of the identifiability result on these inputs
+   operator at truth, unclipped: min -1.08 kW, hours <= 0: 4
+      clipped hour 2023-09-20 04:00:00 (test): T_oa 19.67 C, I_sol 0.0 W/m2, Q_int 10.10 kW, steady load -0.43 kW
+      clipped hour 2023-09-23 03:00:00 (test): T_oa 19.84 C, I_sol 0.0 W/m2, Q_int 10.00 kW, steady load -0.01 kW
+      clipped hour 2023-09-26 04:00:00 (test): T_oa 19.47 C, I_sol 0.0 W/m2, Q_int 10.10 kW, steady load -1.08 kW
+      clipped hour 2023-09-28 04:00:00 (test): T_oa 19.52 C, I_sol 0.5 W/m2, Q_int 10.10 kW, steady load -0.87 kW
+   clean dynamic load: min 10.72 kW, max 138.31 kW
+   corr(T_oa - T_sp, I_sol) = +0.659; condition number of the column-normalized design [T_oa - T_sp, I_sol] = 3.07
+
+4. Equivalence family at the true theta
+        phi   G_s W/K  R_s/R*  G_inf W/K  R_inf/R*  R_zw/R*  R_wo/R*  max|Q-Q*| W
+       -> 0     540.3   0.569     2624.5     1.089    4.113    0.000          nan
+       0.10     513.3   0.599     2651.5     1.078    3.896    0.070     5.82e-11
+       0.25     472.8   0.651     2692.0     1.061    3.525    0.189     5.82e-11
+       0.50     405.3   0.759     2759.5     1.035    2.741    0.441     5.82e-11
+       0.75     337.8   0.911     2827.0     1.011    1.645    0.793     5.82e-11
+      truth     307.7   1.000     2857.1     1.000    1.000    1.000     5.82e-11
+       0.95     283.8   1.084     2881.0     0.992    0.392    1.195     6.55e-11
+       -> 1     270.3   1.138     2894.5     0.987    0.000    1.321          nan
+   (the load is checked with the node-balance solve; at phi -> 0 or 1 one resistance vanishes, so only the limits are listed)
+
+5. Ranges over the family (exact theta, known forcing and solar constants)
+   0 < phi < 1:              R_s/R* in (0.569, 1.138),  R_inf/R* in (0.987, 1.089)
+   with 0.1-5x on each R:    phi in [0.1407, 0.9877],  R_s/R* in [0.613, 1.124],  R_inf/R* in [0.988, 1.073]
+   active constraint at the lower end: R_wo >= 0.1x; at the upper end: R_zw >= 0.1x

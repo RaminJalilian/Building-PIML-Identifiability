@@ -1,0 +1,17 @@
+{
+  "rule": "first 4 days of the 7 consecutive whole days of the test period with the highest mean outdoor temperature",
+  "week_first_day": "2023-09-11",
+  "week_mean_T_oa_C": 26.752827220238093,
+  "hours": 96,
+  "first_hour": "2023-09-11 00:00",
+  "last_hour": "2023-09-14 23:00",
+  "V4_seed": 0,
+  "V4_recomputed_vs_stored_prediction_max_abs_W": 0.013447894220007583,
+  "mean_kW": {
+    "meter_kW": 65.86869255685446,
+    "true_before_kW": 63.25087497816404,
+    "true_after_kW": 59.39258315430842,
+    "V4_before_kW": 68.21586398657443,
+    "V4_after_kW": 67.50029732503809
+  }
+}

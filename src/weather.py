@@ -1,5 +1,5 @@
 """
-Synthetic weather generator for the ACDM benchmark study.
+Synthetic weather generator for the benchmark.
 
 Produces a realistic diurnal/seasonal weather signal for a warm climate
 (loosely based on a hot-humid zone) without reference to any specific city

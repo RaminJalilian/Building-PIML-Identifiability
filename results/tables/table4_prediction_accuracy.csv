@@ -1,0 +1,7 @@
+Variant,"Against the meter, base noise","Against the meter, base + 5 %","Against the meter, base + 10 %","Against the clean load, base noise"
+V1: Black-box NN,9.84 ± 0.96,12.35 ± 0.92,15.94 ± 1.10,13.48 ± 1.31
+V2: Oracle-parameter reference,7.74 ± 0.09,9.70 ± 0.28,14.07 ± 0.71,9.65 ± 0.26
+V3: Hard arch.,33.11 ± 0.00,33.79 ± 0.21,34.73 ± 0.33,31.87 ± 0.00
+V4: Neural forcing,6.32 ± 0.34,8.71 ± 0.38,13.48 ± 0.61,8.64 ± 0.65
+V4F: Known Q_int,24.75 ± 0.00,25.62 ± 0.35,27.25 ± 0.51,23.42 ± 0.00
+V5: Wrong constraints,86.0 ± 0.4,86.4 ± 0.5,86.6 ± 1.6,92.1 ± 0.3

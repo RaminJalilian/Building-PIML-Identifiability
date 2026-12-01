@@ -1,0 +1,78 @@
+{
+  "theta_T_true": 3164.835164835165,
+  "closed_vs_numerical_max_gap_pp": 2.2543100719474296e-08,
+  "levels": [
+    {
+      "level": "5x",
+      "R_inf_lo_x": 0.1,
+      "R_inf_hi_x": 5.0,
+      "R_inf_start_x": 2.55,
+      "theta_T_min": 632.967032967033,
+      "theta_T_max": 31648.351648351647,
+      "min_dev_theta_T_pct": 0.0,
+      "min_dev_theta_T_numerical_pct": 2.2543100719474296e-08,
+      "dev_theta_T_at_start_pct": -60.78431372549019,
+      "min_err_theta_I_pct": 0.0
+    },
+    {
+      "level": "0.9x",
+      "R_inf_lo_x": 0.1,
+      "R_inf_hi_x": 0.9,
+      "R_inf_start_x": 0.5,
+      "theta_T_min": 3236.141636141636,
+      "theta_T_max": 31648.351648351647,
+      "min_dev_theta_T_pct": 2.253086419753081,
+      "min_dev_theta_T_numerical_pct": 2.253086419753081,
+      "dev_theta_T_at_start_pct": 84.3681917211329,
+      "min_err_theta_I_pct": 0.0
+    },
+    {
+      "level": "0.8x",
+      "R_inf_lo_x": 0.1,
+      "R_inf_hi_x": 0.8,
+      "R_inf_start_x": 0.45,
+      "theta_T_min": 3632.9670329670325,
+      "theta_T_max": 31648.351648351647,
+      "min_dev_theta_T_pct": 14.791666666666647,
+      "min_dev_theta_T_numerical_pct": 14.791666666666647,
+      "dev_theta_T_at_start_pct": 104.42992011619464,
+      "min_err_theta_I_pct": 0.0
+    },
+    {
+      "level": "0.5x",
+      "R_inf_lo_x": 0.1,
+      "R_inf_hi_x": 0.5,
+      "R_inf_start_x": 0.3,
+      "theta_T_min": 5775.824175824177,
+      "theta_T_max": 31648.351648351647,
+      "min_dev_theta_T_pct": 82.50000000000001,
+      "min_dev_theta_T_numerical_pct": 82.50000000000001,
+      "dev_theta_T_at_start_pct": 204.73856209150324,
+      "min_err_theta_I_pct": 0.0
+    },
+    {
+      "level": "0.2x",
+      "R_inf_lo_x": 0.1,
+      "R_inf_hi_x": 0.2,
+      "R_inf_start_x": 0.15000000000000002,
+      "theta_T_min": 14347.252747252745,
+      "theta_T_max": 31648.351648351647,
+      "min_dev_theta_T_pct": 353.33333333333326,
+      "min_dev_theta_T_numerical_pct": 353.33333333333326,
+      "dev_theta_T_at_start_pct": 505.6644880174291,
+      "min_err_theta_I_pct": 0.0
+    },
+    {
+      "level": "0.1x",
+      "R_inf_lo_x": 0.002857142857142857,
+      "R_inf_hi_x": 0.1,
+      "R_inf_start_x": 0.051428571428571435,
+      "theta_T_min": 28632.96703296703,
+      "theta_T_max": 1003076.9230769231,
+      "min_dev_theta_T_pct": 804.7222222222221,
+      "min_dev_theta_T_numerical_pct": 804.7222222222221,
+      "dev_theta_T_at_start_pct": 1659.2138707334786,
+      "min_err_theta_I_pct": 0.0
+    }
+  ]
+}

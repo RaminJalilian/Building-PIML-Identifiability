@@ -1,0 +1,9 @@
+Building with an interior-mass node (illustrative ISO 13790 values).
+  C_m 2.6e+08, R_zm 3.61228e-05, H_zm 27683.4, f_sol 0.555556, f_int 0.277778, tau_m_h 2.60887
+
+1. decoupled (f_sol = f_int = 0, no mass coupling; zone and wall states integrated) against data/synthetic_dataset.csv: max |diff| T_z 3.553e-15, max |diff| T_w 3.553e-15, max |diff| Q_cw_W 2.910e-11  ->  PASS (tolerance 1 W, 1e-5 K)
+2. clean load: min 13.21 kW, max 133.12 kW, mean 64.77 kW ->  PASS (positive at every hour)
+3. energy balance over the period: E_gains_GJ 504.493, E_cooling_GJ 503.302, dU_GJ 1.19174, residual_GJ 3.7611e-05, residual_rel_to_cooling 7.47286e-08  ->  PASS (|residual| < 0.1 % of the cooling energy)
+4. effect of the mass node on the clean load (same weather and gains, without the node): mean_kW_with 64.77, mean_kW_without 64.77, mean_daily_peak_kW_with 114.8, mean_daily_peak_kW_without 119.8, mean_peak_hour_with 14.62, mean_peak_hour_without 13.36, rms_difference_kW 8.333, max_abs_difference_kW 18.54, cv_rmse_between_pct 12.87
+Data written to data/interior_mass_dataset.csv and data/interior_mass_sensing_S1.csv (train 1728 h, test 432 h; meter dropout 24 h)
+ALL CHECKS: PASS

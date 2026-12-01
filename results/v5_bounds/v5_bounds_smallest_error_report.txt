@@ -1,0 +1,17 @@
+V5 bounds: smallest theta_T deviation the bounds allow (given ALL resistance bounds:
+R_zw and R_wo 0.1-5x truth, R_inf from the level's lower to upper bound). No training.
+True theta_T = 3164.835 W/K (G_s 307.692 + G_inf 2857.143).
+
+level  R_inf_lo_x  R_inf_hi_x  R_inf_start_x  theta_T_min  theta_T_max  min_dev_theta_T_pct  min_dev_theta_T_numerical_pct  dev_theta_T_at_start_pct  min_err_theta_I_pct
+   5x         0.1           5           2.55          633    3.165e+04                    0                      2.254e-08                    -60.78                    0
+ 0.9x         0.1         0.9            0.5         3236    3.165e+04                2.253                          2.253                     84.37                    0
+ 0.8x         0.1         0.8           0.45         3633    3.165e+04                14.79                          14.79                     104.4                    0
+ 0.5x         0.1         0.5            0.3         5776    3.165e+04                 82.5                           82.5                     204.7                    0
+ 0.2x         0.1         0.2           0.15    1.435e+04    3.165e+04                353.3                          353.3                     505.7                    0
+ 0.1x    0.002857         0.1        0.05143    2.863e+04    1.003e+06                804.7                          804.7                      1659                    0
+
+numerical minimizers: 5x: R_zw 0.2666, R_wo 0.7384, R_inf 1.055; 0.9x: R_zw 5, R_wo 5, R_inf 0.9; 0.8x: R_zw 5, R_wo 5, R_inf 0.8; 0.5x: R_zw 5, R_wo 5, R_inf 0.5; 0.2x: R_zw 5, R_wo 5, R_inf 0.2; 0.1x: R_zw 5, R_wo 5, R_inf 0.1
+closed form against numerical minimization: largest difference 2.25e-08 percentage points
+R_inf starts at the midpoint of its bounds at every level; dev_theta_T_at_start uses
+R_zw and R_wo at their start (2.55x truth). theta_I does not depend on R_inf; its smallest error
+is 0 at every level (the true R_zw and R_wo lie inside their bounds).
